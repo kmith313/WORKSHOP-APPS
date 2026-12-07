@@ -80,6 +80,17 @@
       "iconMode": "url",
       "embed": false,
       "addedAt": "2026-10-31T10:50:03.875Z"
+    },
+    {
+      "id": "mxdc2f2es1y9",
+      "name": "FIORY",
+      "url": "https://ess.erp.uppclonline.com/sap/bc/ui2/flp?sap-client=300&sap-language&saml2=disabled",
+      "desc": "",
+      "icon": "🏧",
+      "iconUrl": "",
+      "iconMode": "auto",
+      "embed": false,
+      "addedAt": "2026-12-07T13:55:55.718Z"
     }
   ]
 }

@@ -102,6 +102,17 @@
       "iconMode": "auto",
       "embed": false,
       "addedAt": "2026-12-10T13:38:22.523Z"
+    },
+    {
+      "id": "mxitaiz9t4zu",
+      "name": "VBTS",
+      "url": "https://vbts.uppcl.org/",
+      "desc": "",
+      "icon": "⏱️",
+      "iconUrl": "https://vbts.uppcl.org/favicon.ico",
+      "iconMode": "auto",
+      "embed": false,
+      "addedAt": "2026-12-11T09:56:58.389Z"
     }
   ]
 }

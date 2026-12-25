@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ON-DUTY</title>
+<title>Duty Desk</title>
 <meta name="theme-color" content="#070b16">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -267,7 +267,7 @@ body.tabbed #toast{top:calc(var(--st) + 58px)}
 
 <main id="home" class="view hide">
   <div class="top rise">
-    <div class="mini">ON<b>-</b>DUTY</div>
+    <div class="mini">DUTY <b>DESK</b></div>
     <div class="pill"><span class="dot"></span><span id="codePill"></span></div>
   </div>
   <section class="card hero rise" style="--d:.08s">
@@ -536,7 +536,7 @@ $('grid').onpointermove = e => {
 $('grid').onpointerout = e => { const f = e.target.closest('.face'); if (f && !f.contains(e.relatedTarget)){ f.style.setProperty('--rx','0deg'); f.style.setProperty('--ry','0deg'); } };
 $('search').oninput = render;
 
-/* ============ TABS: everything opens inside ON-DUTY ============ */
+/* ============ TABS: everything opens inside Duty Desk ============ */
 const MAX_TABS = 8;
 let tabs = [], active = 'home', seq = 0;
 function drawTabs(){
@@ -561,7 +561,7 @@ function openTab(a){
     const p = t.pane = document.createElement('div'); p.className = 'pane';
     p.innerHTML = `<div class="tool"><button class="btn" data-reload>↻ Reload</button><span>${esc(a.name)}</span><button class="btn" data-help>Not loading?</button></div>
       <div class="web"><div class="loading"><div class="ring"><svg class="bolt"><use href="#bolt"/></svg></div>Opening ${esc(a.name)}…</div></div>`;
-    // no allow-top-navigation: a site cannot take over the ON-DUTY window
+    // no allow-top-navigation: a site cannot take over the Duty Desk window
     const f = document.createElement('iframe'); f.title = a.name;
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals');
     f.setAttribute('allow', 'clipboard-write; fullscreen; geolocation; camera');
@@ -570,8 +570,8 @@ function openTab(a){
     f.src = a.url; p.querySelector('.web').append(f);
     p.querySelector('[data-reload]').onclick = () => { f.src = t.url; };
     p.querySelector('[data-help]').onclick = () => {
-      sheet('Page not loading?', `<p class="note">Some websites refuse to open inside other apps, so their page stays blank or shows "refused to connect". ON-DUTY cannot override that.</p>
-      <p class="note">Open it full screen in this same window instead. Use your phone's Back button to return to ON-DUTY.</p>
+      sheet('Page not loading?', `<p class="note">Some websites refuse to open inside other apps, so their page stays blank or shows "refused to connect". Duty Desk cannot override that.</p>
+      <p class="note">Open it full screen in this same window instead. Use your phone's Back button to return to Duty Desk.</p>
       <button type="button" class="btn main wide" id="goFull">Open full screen</button>
       ${token ? '<label class="check"><input type="checkbox" id="keepFull" checked>Always open this app full screen for all employees</label>' : ''}`);
       $('goFull').onclick = async () => {
@@ -749,8 +749,8 @@ setInterval(tick, 1000);
 
 /* ============ START ============ */
 document.querySelectorAll('[data-word]').forEach(el => {
-  el.setAttribute('aria-label', 'ON-DUTY');
-  el.innerHTML = [...'ON-DUTY'].map((ch,i) => `<span aria-hidden="true" class="${i>2?'acc':''}" style="--i:${i}">${ch}</span>`).join('');
+  el.setAttribute('aria-label', 'DUTY DESK');
+  el.innerHTML = [...'DUTY\u00a0DESK'].map((ch,i) => `<span aria-hidden="true" class="${i>4?'acc':''}" style="--i:${i}">${ch}</span>`).join('');
 });
 let installEvt;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('dInstall').classList.remove('hide'); });

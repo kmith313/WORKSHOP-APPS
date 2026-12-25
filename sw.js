@@ -1,32 +1,10 @@
-const CACHE = 'workshop-apps-v3';
+const CACHE = 'on-duty-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
-// apps.json is intentionally NOT cached here: it must always come fresh from the network
-// so newly added apps show up immediately for every viewer.
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-  );
-  self.clients.claim();
-});
-
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE && x.startsWith('on-duty')).map(x => caches.delete(x))))); self.clients.claim(); });
+// network first: updates show at once, cache when offline
 self.addEventListener('fetch', e => {
-  const req = e.request;
-  const url = new URL(req.url);
-  // Only handle same-origin GETs. Everything else (other apps, GitHub API, apps.json) goes straight to network.
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('apps.json')) return;
-  // Stale-while-revalidate: show the cached copy instantly, refresh it in the background.
-  e.respondWith(
-    caches.open(CACHE).then(cache =>
-      cache.match(req).then(cached => {
-        const network = fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); return res; }).catch(() => cached);
-        return cached || network;
-      })
-    )
-  );
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(fetch(r).then(res => { if (res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); } return res; }).catch(() => caches.match(r)));
 });

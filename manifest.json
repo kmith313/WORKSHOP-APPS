@@ -1,14 +1,2 @@
-{
-  "name": "Workshop Apps",
-  "short_name": "Workshop Apps",
-  "description": "All EWD Azamgarh web apps in one place",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0b1d33",
-  "theme_color": "#0b1d33",
-  "orientation": "portrait-primary",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
+{"name":"ON-DUTY","short_name":"ON-DUTY","start_url":"./index.html","display":"standalone","background_color":"#070b16","theme_color":"#070b16",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
